@@ -1,0 +1,542 @@
+{
+ "geoms": {
+ "geom1_bar_overview": {
+ "geom": "rect",
+"classed": "geom1_bar_overview",
+"aes": {
+"x": "exercise",
+"y": "e1rm",
+"fill": "exercise",
+"showSelected1": "week",
+"showSelected2": "exercise"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"showSelected": [ "week", "exercise" ],
+"help_showSelected": [ "week", "exercise" ] 
+},
+"types": {
+"fill": "rgb",
+"showSelected1": "integer",
+"showSelected2": "character",
+"PANEL": "integer",
+"group": "character",
+"ymin": "numeric",
+"ymax": "numeric",
+"xmin": "numeric",
+"xmax": "numeric"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1",
+"showSelected2" 
+],
+"subset_order": [
+ "showSelected1",
+"showSelected2" 
+],
+"chunks": 1,
+"total": 1 
+},
+"geom2_line_trend": {
+ "geom": "line",
+"classed": "geom2_line_trend",
+"aes": {
+"x": "week",
+"y": "e1rm",
+"colour": "exercise",
+"group": "exercise",
+"showSelected1": "exercise"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"showSelected": "exercise",
+"help_showSelected": "exercise" 
+},
+"types": {
+"colour": "rgb",
+"x": "numeric",
+"y": "numeric",
+"group": "character",
+"showSelected1": "character",
+"PANEL": "integer"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1",
+"group" 
+],
+"subset_order": [
+ "showSelected1" 
+],
+"chunks": 1,
+"total": 1 
+},
+"geom3_point_trend": {
+ "geom": "point",
+"classed": "geom3_point_trend",
+"aes": {
+"x": "week",
+"y": "e1rm",
+"colour": "exercise",
+"tooltip": "paste0(exercise, \" | Week \", week, \": \", e1rm, \" kg\")",
+"clickSelects": "week",
+"showSelected1": "exercise"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"size":        4,
+"clickSelects": "week",
+"showSelected": "exercise",
+"help_clickSelects": "week",
+"help_showSelected": "exercise" 
+},
+"types": {
+"colour": "rgb",
+"x": "numeric",
+"y": "numeric",
+"tooltip": "character",
+"clickSelects": "integer",
+"showSelected1": "character",
+"PANEL": "integer",
+"group": "character",
+"fill": "rgb"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1" 
+],
+"subset_order": [
+ "showSelected1" 
+],
+"chunks": 1,
+"total": 1 
+} 
+},
+"selectors": {
+ "exercise": {
+ "type": "multiple",
+"legend": true,
+"is.variable.value": false,
+"showSelected": true,
+"selected": [ "Bench Press", "Barbell Squat", "Deadlift" ],
+"levels": [ "Bench Press", "Barbell Squat", "Deadlift" ],
+"update": [
+ "geom1_bar_overview",
+"geom2_line_trend",
+"geom3_point_trend" 
+] 
+},
+"week": {
+ "is.variable.value": false,
+"type": "single",
+"showSelected": true,
+"clickSelects": true,
+"selected": "1",
+"levels": [ "1", "2", "3", "4", "5", "6" ],
+"update": [
+ "geom1_bar_overview",
+"geom3_point_trend" 
+] 
+} 
+},
+"plots": {
+ "overview": {
+ "panel_margin_lines":     0.27,
+"legend": {
+ "exercise": {
+ "guide": "legend",
+"geoms": "polygon",
+"title": "exercise",
+"class": "exercise",
+"selector": "exercise",
+"is_discrete": true,
+"legend_type": "fill",
+"text_size": "9.6pt",
+"title_size": "12pt",
+"entries": [
+ {
+ "polygonfill": "#18181B",
+"polygonsize":      0.5,
+"polygonlinetype":        1,
+"label": "Barbell Squat" 
+},
+{
+ "polygonfill": "#047857",
+"polygonsize":      0.5,
+"polygonlinetype":        1,
+"label": "Bench Press" 
+},
+{
+ "polygonfill": "#52525B",
+"polygonsize":      0.5,
+"polygonlinetype":        1,
+"label": "Deadlift" 
+} 
+] 
+} 
+},
+"strips": {
+ "top": [
+ "" 
+],
+"right": [
+ "" 
+],
+"n": {
+ "top":        0,
+"right":        0 
+} 
+},
+"layout": {
+ "PANEL": [ 1 ],
+"ROW": [ 1 ],
+"COL": [ 1 ],
+"SCALE_X": [ 1 ],
+"SCALE_Y": [ 1 ],
+"AXIS_X": [ true ],
+"AXIS_Y": [ true ],
+"coord_fixed": [ false ],
+"width_proportion": [        1 ],
+"height_proportion": [        1 ] 
+},
+"panel_background": {
+ "fill": "#FFFFFF",
+"colour": "transparent",
+"size":      0.5,
+"linetype":        1 
+},
+"panel_border": {
+ "fill": "transparent",
+"colour": "#7F7F7F",
+"size":      0.5,
+"linetype":        1 
+},
+"grid_major": {
+ "colour": "#E5E5E5",
+"size":      0.2,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+ 1,
+2,
+3 
+] 
+],
+"y": [
+ [
+        0,
+      50,
+     100 
+] 
+] 
+} 
+},
+"grid_minor": {
+ "colour": "#FAFAFA",
+"size":      0.5,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [] 
+],
+"y": [
+ [
+        0,
+      25,
+      50,
+      75,
+     100,
+     125 
+] 
+] 
+} 
+},
+"axis1": {
+ "x": [
+ 1,
+2,
+3 
+],
+"xlab": [
+ "Barbell Squat",
+"Bench Press",
+"Deadlift" 
+],
+"xrange": [      0.4,      3.6 ],
+"xline": false,
+"xticks": true,
+"y": [
+        0,
+      50,
+     100 
+],
+"ylab": [
+ "0",
+"50",
+"100" 
+],
+"yrange": [   -6.415,  134.715 ],
+"yline": false,
+"yticks": true 
+},
+"xtitle": "Exercise",
+"strip_text_xsize": "12pt",
+"xsize": "12pt",
+"xangle":        0,
+"xanchor": "middle",
+"ytitle": "Estimated 1RM (kg)",
+"strip_text_ysize": "12pt",
+"ysize": "12pt",
+"yangle":        0,
+"yanchor": "end",
+"xlabs": [
+ "Barbell Squat",
+"Bench Press",
+"Deadlift" 
+],
+"ylabs": [
+ "0",
+"50",
+"100" 
+],
+"title": "Estimated 1RM by Exercise (Selected Week)",
+"title_size": "14.4pt",
+"options": {
+ "width":      400,
+"height":      400 
+},
+"span": {
+ "rowspan": null,
+"colspan": null,
+"last_in_row": null 
+},
+"geoms": [
+ "geom1_bar_overview" 
+] 
+},
+"trend": {
+ "panel_margin_lines":     0.27,
+"legend": {
+ "exercise": {
+ "guide": "legend",
+"geoms": [ "path", "point" ],
+"title": "exercise",
+"class": "exercise",
+"selector": "exercise",
+"is_discrete": true,
+"legend_type": "colour",
+"text_size": "9.6pt",
+"title_size": "12pt",
+"entries": [
+ {
+ "pathcolour": "#18181B",
+"pathsize":      0.5,
+"pathlinetype":        1,
+"label": "Barbell Squat",
+"pointcolour": "#18181B",
+"pointshape":       19,
+"pointsize":        4,
+"pointstroke":      0.5 
+},
+{
+ "pathcolour": "#047857",
+"pathsize":      0.5,
+"pathlinetype":        1,
+"label": "Bench Press",
+"pointcolour": "#047857",
+"pointshape":       19,
+"pointsize":        4,
+"pointstroke":      0.5 
+},
+{
+ "pathcolour": "#52525B",
+"pathsize":      0.5,
+"pathlinetype":        1,
+"label": "Deadlift",
+"pointcolour": "#52525B",
+"pointshape":       19,
+"pointsize":        4,
+"pointstroke":      0.5 
+} 
+] 
+} 
+},
+"strips": {
+ "top": [
+ "" 
+],
+"right": [
+ "" 
+],
+"n": {
+ "top":        0,
+"right":        0 
+} 
+},
+"layout": {
+ "PANEL": [ 1 ],
+"ROW": [ 1 ],
+"COL": [ 1 ],
+"SCALE_X": [ 1 ],
+"SCALE_Y": [ 1 ],
+"AXIS_X": [ true ],
+"AXIS_Y": [ true ],
+"coord_fixed": [ false ],
+"width_proportion": [        1 ],
+"height_proportion": [        1 ] 
+},
+"panel_background": {
+ "fill": "#FFFFFF",
+"colour": "transparent",
+"size":      0.5,
+"linetype":        1 
+},
+"panel_border": {
+ "fill": "transparent",
+"colour": "#7F7F7F",
+"size":      0.5,
+"linetype":        1 
+},
+"grid_major": {
+ "colour": "#E5E5E5",
+"size":      0.2,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+        1,
+       2,
+       3,
+       4,
+       5,
+       6 
+] 
+],
+"y": [
+ [
+       80,
+     100,
+     120 
+] 
+] 
+} 
+},
+"grid_minor": {
+ "colour": "#FAFAFA",
+"size":      0.5,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+        1,
+     1.5,
+       2,
+     2.5,
+       3,
+     3.5,
+       4,
+     4.5,
+       5,
+     5.5,
+       6 
+] 
+],
+"y": [
+ [
+       70,
+      80,
+      90,
+     100,
+     110,
+     120,
+     130 
+] 
+] 
+} 
+},
+"axis1": {
+ "x": [
+        1,
+       2,
+       3,
+       4,
+       5,
+       6 
+],
+"xlab": [
+ "1",
+"2",
+"3",
+"4",
+"5",
+"6" 
+],
+"xrange": [     0.75,     6.25 ],
+"xline": false,
+"xticks": true,
+"y": [
+       80,
+     100,
+     120 
+],
+"ylab": [
+ "80",
+"100",
+"120" 
+],
+"yrange": [    60.05,   131.55 ],
+"yline": false,
+"yticks": true 
+},
+"xtitle": "Training Week",
+"strip_text_xsize": "12pt",
+"xsize": "12pt",
+"xangle":        0,
+"xanchor": "middle",
+"ytitle": "Estimated 1RM (kg)",
+"strip_text_ysize": "12pt",
+"ysize": "12pt",
+"yangle":        0,
+"yanchor": "end",
+"xlabs": [
+ "1",
+"2",
+"3",
+"4",
+"5",
+"6" 
+],
+"ylabs": [
+ "80",
+"100",
+"120" 
+],
+"title": "6-Week Progression (Click a Point to Filter Week)",
+"title_size": "14.4pt",
+"options": {
+ "width":      400,
+"height":      400 
+},
+"span": {
+ "rowspan": null,
+"colspan": null,
+"last_in_row": null 
+},
+"geoms": [
+ "geom2_line_trend",
+"geom3_point_trend" 
+] 
+} 
+},
+"source": "https://github.com/AditiSah05/animint2-gsoc-tests/blob/main/easy-test.R",
+"title": "Gym Workout e1RM Progression" 
+}
