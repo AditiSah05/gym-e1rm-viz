@@ -1,0 +1,19 @@
+fill	showSelected1	showSelected2	ymin	ymax	xmin	xmax
+#18181B	1	Barbell Squat	0	89	0.675	1.325
+#18181B	2	Barbell Squat	0	95	0.675	1.325
+#18181B	3	Barbell Squat	0	96	0.675	1.325
+#18181B	4	Barbell Squat	0	102	0.675	1.325
+#18181B	5	Barbell Squat	0	99	0.675	1.325
+#18181B	6	Barbell Squat	0	108	0.675	1.325
+#047857	1	Bench Press	0	63	1.675	2.325
+#047857	2	Bench Press	0	66	1.675	2.325
+#047857	3	Bench Press	0	68	1.675	2.325
+#047857	4	Bench Press	0	70	1.675	2.325
+#047857	5	Bench Press	0	69	1.675	2.325
+#047857	6	Bench Press	0	76	1.675	2.325
+#52525B	1	Deadlift	0	105	2.675	3.325
+#52525B	2	Deadlift	0	111	2.675	3.325
+#52525B	3	Deadlift	0	117	2.675	3.325
+#52525B	4	Deadlift	0	120	2.675	3.325
+#52525B	5	Deadlift	0	127	2.675	3.325
+#52525B	6	Deadlift	0	130	2.675	3.325

@@ -1,8 +1,8 @@
 {
  "geoms": {
- "geom1_bar_overview": {
+ "geom1_bar_bar": {
  "geom": "rect",
-"classed": "geom1_bar_overview",
+"classed": "geom1_bar_bar",
 "aes": {
 "x": "exercise",
 "y": "e1rm",
@@ -11,15 +11,17 @@
 "showSelected2": "exercise"
 },
 "params": {
- "na.rm": false,
+ "width":     0.65,
 "na.rm": false,
+"na.rm": false,
+"colour": "#18181B",
 "showSelected": [ "week", "exercise" ],
 "help_showSelected": [ "week", "exercise" ] 
 },
 "types": {
 "fill": "rgb",
 "showSelected1": "integer",
-"showSelected2": "character",
+"showSelected2": "factor",
 "PANEL": "integer",
 "group": "character",
 "ymin": "numeric",
@@ -39,9 +41,74 @@
 "chunks": 1,
 "total": 1 
 },
-"geom2_line_trend": {
+"geom2_text_bar": {
+ "geom": "text",
+"classed": "geom2_text_bar",
+"aes": {
+"x": "exercise",
+"y": "e1rm + 5",
+"label": "sprintf(\"%.0f kg\", e1rm)",
+"showSelected1": "week"
+},
+"params": {
+ "parse": false,
+"check_overlap": false,
+"na.rm": false,
+"na.rm": false,
+"size":      3.8,
+"colour": "#18181B",
+"showSelected": "week",
+"help_showSelected": "week" 
+},
+"types": {
+"y": "numeric",
+"x": "integer",
+"label": "character",
+"showSelected1": "integer",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1" 
+],
+"subset_order": [
+ "showSelected1" 
+],
+"chunks": 1,
+"total": 1 
+},
+"geom3_tallrect_progression": {
+ "geom": "tallrect",
+"classed": "geom3_tallrect_progression",
+"aes": {
+"xmin": "week - 0.35",
+"xmax": "week + 0.35",
+"clickSelects": "week"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"alpha":      0.2,
+"clickSelects": "week",
+"help_clickSelects": "week" 
+},
+"types": {
+"xmin": "numeric",
+"xmax": "numeric",
+"clickSelects": "integer",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom4_line_progression": {
  "geom": "line",
-"classed": "geom2_line_trend",
+"classed": "geom4_line_progression",
 "aes": {
 "x": "week",
 "y": "e1rm",
@@ -52,6 +119,7 @@
 "params": {
  "na.rm": false,
 "na.rm": false,
+"size":      0.9,
 "showSelected": "exercise",
 "help_showSelected": "exercise" 
 },
@@ -60,7 +128,7 @@
 "x": "numeric",
 "y": "numeric",
 "group": "character",
-"showSelected1": "character",
+"showSelected1": "factor",
 "PANEL": "integer"
 },
 "chunk_order": [],
@@ -74,21 +142,20 @@
 "chunks": 1,
 "total": 1 
 },
-"geom3_point_trend": {
+"geom5_point_progression": {
  "geom": "point",
-"classed": "geom3_point_trend",
+"classed": "geom5_point_progression",
 "aes": {
 "x": "week",
 "y": "e1rm",
 "colour": "exercise",
-"tooltip": "paste0(exercise, \" | Week \", week, \": \", e1rm, \" kg\")",
 "clickSelects": "week",
 "showSelected1": "exercise"
 },
 "params": {
  "na.rm": false,
 "na.rm": false,
-"size":        4,
+"size":        3,
 "clickSelects": "week",
 "showSelected": "exercise",
 "help_clickSelects": "week",
@@ -98,9 +165,134 @@
 "colour": "rgb",
 "x": "numeric",
 "y": "numeric",
-"tooltip": "character",
 "clickSelects": "integer",
-"showSelected1": "character",
+"showSelected1": "factor",
+"PANEL": "integer",
+"group": "character",
+"fill": "rgb"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1" 
+],
+"subset_order": [
+ "showSelected1" 
+],
+"chunks": 1,
+"total": 1 
+},
+"geom6_hline_gain": {
+ "geom": "hline",
+"classed": "geom6_hline_gain",
+"aes": {
+"yintercept": "yintercept"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"linetype": "dashed",
+"colour": "#A1A1AA" 
+},
+"types": {
+"yintercept": "numeric",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom7_tallrect_gain": {
+ "geom": "tallrect",
+"classed": "geom7_tallrect_gain",
+"aes": {
+"xmin": "week - 0.35",
+"xmax": "week + 0.35",
+"clickSelects": "week"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"alpha":      0.2,
+"clickSelects": "week",
+"help_clickSelects": "week" 
+},
+"types": {
+"xmin": "numeric",
+"xmax": "numeric",
+"clickSelects": "integer",
+"PANEL": "integer",
+"group": "character"
+},
+"chunk_order": [],
+"nest_order": [],
+"subset_order": [],
+"chunks": 1,
+"total": 1 
+},
+"geom8_line_gain": {
+ "geom": "line",
+"classed": "geom8_line_gain",
+"aes": {
+"x": "week",
+"y": "pct_gain",
+"colour": "exercise",
+"group": "exercise",
+"showSelected1": "exercise"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"size":      0.9,
+"showSelected": "exercise",
+"help_showSelected": "exercise" 
+},
+"types": {
+"colour": "rgb",
+"x": "numeric",
+"y": "numeric",
+"group": "character",
+"showSelected1": "factor",
+"PANEL": "integer"
+},
+"chunk_order": [],
+"nest_order": [
+ "showSelected1",
+"group" 
+],
+"subset_order": [
+ "showSelected1" 
+],
+"chunks": 1,
+"total": 1 
+},
+"geom9_point_gain": {
+ "geom": "point",
+"classed": "geom9_point_gain",
+"aes": {
+"x": "week",
+"y": "pct_gain",
+"colour": "exercise",
+"clickSelects": "week",
+"showSelected1": "exercise"
+},
+"params": {
+ "na.rm": false,
+"na.rm": false,
+"size":        3,
+"clickSelects": "week",
+"showSelected": "exercise",
+"help_clickSelects": "week",
+"help_showSelected": "exercise" 
+},
+"types": {
+"colour": "rgb",
+"x": "numeric",
+"y": "numeric",
+"clickSelects": "integer",
+"showSelected1": "factor",
 "PANEL": "integer",
 "group": "character",
 "fill": "rgb"
@@ -116,18 +308,25 @@
 "total": 1 
 } 
 },
+"time": {
+ "variable": "week",
+"ms":     1000,
+"sequence": [ "1", "2", "3", "4", "5", "6" ] 
+},
 "selectors": {
  "exercise": {
  "type": "multiple",
 "legend": true,
 "is.variable.value": false,
 "showSelected": true,
-"selected": [ "Bench Press", "Barbell Squat", "Deadlift" ],
-"levels": [ "Bench Press", "Barbell Squat", "Deadlift" ],
+"selected": [ "Barbell Squat", "Bench Press", "Deadlift" ],
+"levels": [ "Barbell Squat", "Bench Press", "Deadlift" ],
 "update": [
- "geom1_bar_overview",
-"geom2_line_trend",
-"geom3_point_trend" 
+ "geom1_bar_bar",
+"geom4_line_progression",
+"geom5_point_progression",
+"geom8_line_gain",
+"geom9_point_gain" 
 ] 
 },
 "week": {
@@ -138,13 +337,17 @@
 "selected": "1",
 "levels": [ "1", "2", "3", "4", "5", "6" ],
 "update": [
- "geom1_bar_overview",
-"geom3_point_trend" 
+ "geom1_bar_bar",
+"geom2_text_bar",
+"geom3_tallrect_progression",
+"geom5_point_progression",
+"geom7_tallrect_gain",
+"geom9_point_gain" 
 ] 
 } 
 },
 "plots": {
- "overview": {
+ "bar": {
  "panel_margin_lines":     0.27,
 "legend": {
  "exercise": {
@@ -160,18 +363,21 @@
 "entries": [
  {
  "polygonfill": "#18181B",
+"polygoncolour": "#18181B",
 "polygonsize":      0.5,
 "polygonlinetype":        1,
 "label": "Barbell Squat" 
 },
 {
  "polygonfill": "#047857",
+"polygoncolour": "#18181B",
 "polygonsize":      0.5,
 "polygonlinetype":        1,
 "label": "Bench Press" 
 },
 {
  "polygonfill": "#52525B",
+"polygoncolour": "#18181B",
 "polygonsize":      0.5,
 "polygonlinetype":        1,
 "label": "Deadlift" 
@@ -232,7 +438,8 @@
  [
         0,
       50,
-     100 
+     100,
+     150 
 ] 
 ] 
 } 
@@ -253,7 +460,8 @@
       50,
       75,
      100,
-     125 
+     125,
+     150 
 ] 
 ] 
 } 
@@ -275,14 +483,16 @@
 "y": [
         0,
       50,
-     100 
+     100,
+     150 
 ],
 "ylab": [
  "0",
 "50",
-"100" 
+"100",
+"150" 
 ],
-"yrange": [   -6.415,  134.715 ],
+"yrange": [    -7.25,   152.25 ],
 "yline": false,
 "yticks": true 
 },
@@ -304,9 +514,10 @@
 "ylabs": [
  "0",
 "50",
-"100" 
+"100",
+"150" 
 ],
-"title": "Estimated 1RM by Exercise (Selected Week)",
+"title": "Estimated 1RM (Selected Week)",
 "title_size": "14.4pt",
 "options": {
  "width":      400,
@@ -318,10 +529,11 @@
 "last_in_row": null 
 },
 "geoms": [
- "geom1_bar_overview" 
+ "geom1_bar_bar",
+"geom2_text_bar" 
 ] 
 },
-"trend": {
+"progression": {
  "panel_margin_lines":     0.27,
 "legend": {
  "exercise": {
@@ -337,32 +549,32 @@
 "entries": [
  {
  "pathcolour": "#18181B",
-"pathsize":      0.5,
+"pathsize":      0.9,
 "pathlinetype":        1,
 "label": "Barbell Squat",
 "pointcolour": "#18181B",
 "pointshape":       19,
-"pointsize":        4,
+"pointsize":        3,
 "pointstroke":      0.5 
 },
 {
  "pathcolour": "#047857",
-"pathsize":      0.5,
+"pathsize":      0.9,
 "pathlinetype":        1,
 "label": "Bench Press",
 "pointcolour": "#047857",
 "pointshape":       19,
-"pointsize":        4,
+"pointsize":        3,
 "pointstroke":      0.5 
 },
 {
  "pathcolour": "#52525B",
-"pathsize":      0.5,
+"pathsize":      0.9,
 "pathlinetype":        1,
 "label": "Deadlift",
 "pointcolour": "#52525B",
 "pointshape":       19,
-"pointsize":        4,
+"pointsize":        3,
 "pointstroke":      0.5 
 } 
 ] 
@@ -422,7 +634,8 @@
 ],
 "y": [
  [
-       80,
+       60,
+      80,
      100,
      120 
 ] 
@@ -437,7 +650,8 @@
 "loc": {
  "x": [
  [
-        1,
+      0.5,
+       1,
      1.5,
        2,
      2.5,
@@ -447,12 +661,14 @@
      4.5,
        5,
      5.5,
-       6 
+       6,
+     6.5 
 ] 
 ],
 "y": [
  [
-       70,
+       60,
+      70,
       80,
       90,
      100,
@@ -480,20 +696,22 @@
 "5",
 "6" 
 ],
-"xrange": [     0.75,     6.25 ],
+"xrange": [    0.365,    6.635 ],
 "xline": false,
 "xticks": true,
 "y": [
-       80,
+       60,
+      80,
      100,
      120 
 ],
 "ylab": [
- "80",
+ "60",
+"80",
 "100",
 "120" 
 ],
-"yrange": [    60.05,   131.55 ],
+"yrange": [    59.65,   133.35 ],
 "yline": false,
 "yticks": true 
 },
@@ -516,11 +734,12 @@
 "6" 
 ],
 "ylabs": [
- "80",
+ "60",
+"80",
 "100",
 "120" 
 ],
-"title": "6-Week Progression (Click a Point to Filter Week)",
+"title": "6-Week e1RM Progression",
 "title_size": "14.4pt",
 "options": {
  "width":      400,
@@ -532,8 +751,239 @@
 "last_in_row": null 
 },
 "geoms": [
- "geom2_line_trend",
-"geom3_point_trend" 
+ "geom3_tallrect_progression",
+"geom4_line_progression",
+"geom5_point_progression" 
+] 
+},
+"gain": {
+ "panel_margin_lines":     0.27,
+"legend": {
+ "exercise": {
+ "guide": "legend",
+"geoms": [ "path", "point" ],
+"title": "exercise",
+"class": "exercise",
+"selector": "exercise",
+"is_discrete": true,
+"legend_type": "colour",
+"text_size": "9.6pt",
+"title_size": "12pt",
+"entries": [
+ {
+ "pathcolour": "#18181B",
+"pathsize":      0.9,
+"pathlinetype":        1,
+"label": "Barbell Squat",
+"pointcolour": "#18181B",
+"pointshape":       19,
+"pointsize":        3,
+"pointstroke":      0.5 
+},
+{
+ "pathcolour": "#047857",
+"pathsize":      0.9,
+"pathlinetype":        1,
+"label": "Bench Press",
+"pointcolour": "#047857",
+"pointshape":       19,
+"pointsize":        3,
+"pointstroke":      0.5 
+},
+{
+ "pathcolour": "#52525B",
+"pathsize":      0.9,
+"pathlinetype":        1,
+"label": "Deadlift",
+"pointcolour": "#52525B",
+"pointshape":       19,
+"pointsize":        3,
+"pointstroke":      0.5 
+} 
+] 
+} 
+},
+"strips": {
+ "top": [
+ "" 
+],
+"right": [
+ "" 
+],
+"n": {
+ "top":        0,
+"right":        0 
+} 
+},
+"layout": {
+ "PANEL": [ 1 ],
+"ROW": [ 1 ],
+"COL": [ 1 ],
+"SCALE_X": [ 1 ],
+"SCALE_Y": [ 1 ],
+"AXIS_X": [ true ],
+"AXIS_Y": [ true ],
+"coord_fixed": [ false ],
+"width_proportion": [        1 ],
+"height_proportion": [        1 ] 
+},
+"panel_background": {
+ "fill": "#FFFFFF",
+"colour": "transparent",
+"size":      0.5,
+"linetype":        1 
+},
+"panel_border": {
+ "fill": "transparent",
+"colour": "#7F7F7F",
+"size":      0.5,
+"linetype":        1 
+},
+"grid_major": {
+ "colour": "#E5E5E5",
+"size":      0.2,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+        1,
+       2,
+       3,
+       4,
+       5,
+       6 
+] 
+],
+"y": [
+ [
+        0,
+       5,
+      10,
+      15,
+      20 
+] 
+] 
+} 
+},
+"grid_minor": {
+ "colour": "#FAFAFA",
+"size":      0.5,
+"linetype":        1,
+"lineend": "butt",
+"loc": {
+ "x": [
+ [
+      0.5,
+       1,
+     1.5,
+       2,
+     2.5,
+       3,
+     3.5,
+       4,
+     4.5,
+       5,
+     5.5,
+       6,
+     6.5 
+] 
+],
+"y": [
+ [
+        0,
+     2.5,
+       5,
+     7.5,
+      10,
+    12.5,
+      15,
+    17.5,
+      20,
+    22.5 
+] 
+] 
+} 
+},
+"axis1": {
+ "x": [
+        1,
+       2,
+       3,
+       4,
+       5,
+       6 
+],
+"xlab": [
+ "1",
+"2",
+"3",
+"4",
+"5",
+"6" 
+],
+"xrange": [    0.365,    6.635 ],
+"xline": false,
+"xticks": true,
+"y": [
+        0,
+       5,
+      10,
+      15,
+      20 
+],
+"ylab": [
+ "0",
+"5",
+"10",
+"15",
+"20" 
+],
+"yrange": [ -1.190476,       25 ],
+"yline": false,
+"yticks": true 
+},
+"xtitle": "Training Week",
+"strip_text_xsize": "12pt",
+"xsize": "12pt",
+"xangle":        0,
+"xanchor": "middle",
+"ytitle": "Gain (%)",
+"strip_text_ysize": "12pt",
+"ysize": "12pt",
+"yangle":        0,
+"yanchor": "end",
+"xlabs": [
+ "1",
+"2",
+"3",
+"4",
+"5",
+"6" 
+],
+"ylabs": [
+ "0",
+"5",
+"10",
+"15",
+"20" 
+],
+"title": "Strength Gain vs. Week 1 (%)",
+"title_size": "14.4pt",
+"options": {
+ "width":      400,
+"height":      400 
+},
+"span": {
+ "rowspan": null,
+"colspan": null,
+"last_in_row": null 
+},
+"geoms": [
+ "geom6_hline_gain",
+"geom7_tallrect_gain",
+"geom8_line_gain",
+"geom9_point_gain" 
 ] 
 } 
 },
